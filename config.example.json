@@ -1,0 +1,1 @@
+{"cpu_sample_seconds":0.2,"disk_paths":["/"],"log_file":"sample_data/sample.log","network":{"dns":[{"host":"example.com"}],"tcp":[{"host":"example.com","port":443,"timeout_seconds":3}]},"processes":[{"critical":true,"name":"sshd"},{"critical":false,"name":"cron"}],"services":[{"critical":true,"name":"ssh"}]}
