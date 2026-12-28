@@ -1,0 +1,155 @@
+{
+  "report_version": 1,
+  "mode": "demo",
+  "hostname": "demo-endpoint-01",
+  "platform": "Demo data (fictional)",
+  "generated_at": "2026-01-15T09:00:00+00:00",
+  "score": 52,
+  "grade": "Degraded - action recommended",
+  "total_deducted": 48,
+  "deductions": [
+    {
+      "check": "disk",
+      "points": 5,
+      "reason": "Disk / is 78% full."
+    },
+    {
+      "check": "memory",
+      "points": 5,
+      "reason": "Memory is 76% used."
+    },
+    {
+      "check": "critical-service",
+      "points": 15,
+      "reason": "Critical process 'endpoint-agent' is down."
+    },
+    {
+      "check": "service",
+      "points": 5,
+      "reason": "Service 'cups' is down."
+    },
+    {
+      "check": "tcp",
+      "points": 10,
+      "reason": "TCP check failed for intranet.example.invalid:8443."
+    },
+    {
+      "check": "log",
+      "points": 8,
+      "reason": "Log contains 7 error line(s)."
+    }
+  ],
+  "unknowns": [],
+  "checks": {
+    "disk": [
+      {
+        "path": "/",
+        "status": "ok",
+        "total_bytes": 274877906944,
+        "used_bytes": 214404767416,
+        "free_bytes": 60473139527,
+        "percent_used": 78.0
+      }
+    ],
+    "cpu": {
+      "status": "ok",
+      "percent_used": 64.0,
+      "cpu_count": 8,
+      "load_average": [
+        2.1,
+        1.85,
+        1.6
+      ],
+      "source": "demo"
+    },
+    "memory": {
+      "status": "ok",
+      "total_bytes": 17179869184,
+      "used_bytes": 13056700579,
+      "available_bytes": 4123168604,
+      "percent_used": 76.0,
+      "source": "demo"
+    },
+    "processes": [
+      {
+        "name": "sshd",
+        "kind": "process",
+        "critical": true,
+        "status": "ok",
+        "detail": "Running."
+      },
+      {
+        "name": "endpoint-agent",
+        "kind": "process",
+        "critical": true,
+        "status": "down",
+        "detail": "Not found in the running process list."
+      },
+      {
+        "name": "cron",
+        "kind": "process",
+        "critical": false,
+        "status": "ok",
+        "detail": "Running."
+      }
+    ],
+    "services": [
+      {
+        "name": "ssh",
+        "kind": "service",
+        "critical": true,
+        "status": "ok",
+        "detail": "Active."
+      },
+      {
+        "name": "cups",
+        "kind": "service",
+        "critical": false,
+        "status": "down",
+        "detail": "systemctl reports: inactive."
+      }
+    ],
+    "network": [
+      {
+        "host": "example.com",
+        "kind": "dns",
+        "status": "ok",
+        "addresses": [
+          "93.184.215.14"
+        ],
+        "detail": "Resolved to 93.184.215.14.",
+        "elapsed_ms": 12.4
+      },
+      {
+        "host": "example.com",
+        "port": 443,
+        "kind": "tcp",
+        "status": "ok",
+        "detail": "TCP connection succeeded.",
+        "timeout_seconds": 3.0,
+        "elapsed_ms": 48.2
+      },
+      {
+        "host": "intranet.example.invalid",
+        "port": 8443,
+        "kind": "tcp",
+        "status": "fail",
+        "detail": "TCP connect failed: timed out",
+        "timeout_seconds": 3.0,
+        "elapsed_ms": 3001.0
+      }
+    ],
+    "log": {
+      "path": "sample_data/sample.log",
+      "status": "ok",
+      "error_count": 7,
+      "warning_count": 4,
+      "recent_errors": [
+        "2026-01-15 08:41:12 ERROR endpoint-agent heartbeat missed (attempt 3)",
+        "2026-01-15 08:47:03 ERROR failed to reach intranet.example.invalid:8443",
+        "2026-01-15 08:52:44 CRITICAL endpoint-agent service stopped unexpectedly"
+      ],
+      "detail": "7 error line(s), 4 warning line(s)."
+    }
+  }
+}
